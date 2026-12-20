@@ -164,6 +164,8 @@ kbd { font: 600 0.7rem var(--font); padding: 0.05rem 0.35rem; border: 1px solid 
 }
 .icon-btn:hover { background: var(--sunken); }
 .icon-btn:active { scale: 0.94; }
+a.icon-btn { color: inherit; }
+.icon-btn .gh { fill: currentColor; stroke: none; }
 
 /* Tab bar: bottom on phones and tablets, centered pill in the header on wide screens */
 .tabs {
