@@ -61,7 +61,7 @@ test('cancelling a reset keeps progress', async ({ page }) => {
   await expectCounters(page, { Review: 2 });
 });
 
-for (const [kind, content] of [['is not JSON', 'not a backup'], ['is some other JSON', '{"hello":"world"}']]) {
+for (const [kind, content] of [['is not JSON', 'not a backup'], ['is another app’s backup', '{"app":"frets","progress":{"cards":{}}}']]) {
   test(`a file that ${kind} is rejected and progress is untouched`, async ({ page }) => {
     await openApp(page, seeded);
     await button(page, 'Settings').click();
