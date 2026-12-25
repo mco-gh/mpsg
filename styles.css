@@ -142,6 +142,12 @@ kbd { font: 600 0.7rem var(--font); padding: 0.05rem 0.35rem; border: 1px solid 
 .logo { inline-size: 1.9rem; block-size: 1.9rem; stroke: none; }
 .brand-wrap { display: grid; justify-items: start; min-inline-size: 0; }
 .brand-wrap .brand { min-block-size: 0; }
+.proto-tag { flex: none; inline-size: fit-content; padding: 0.15rem 0.5rem; border-radius: 1rem; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--text); font-family: inherit; font-size: 0.72rem; font-style: normal; font-weight: 600; letter-spacing: 0; line-height: 1.3; white-space: nowrap; }
+/* On phones the tag goes under the name, which needs the room. */
+@media (max-width: 30rem) {
+  .brand { display: inline-grid; grid-template-columns: auto 1fr; row-gap: 0.2rem; }
+  .proto-tag { grid-column: 2; }
+}
 /* Lines up under the app name, past the logo. */
 .credit { margin: 0.35rem 0 0; padding-block-start: 0.4rem; padding-inline-start: 2.45rem; border-block-start: 1px solid var(--border); font-size: 0.75rem; font-weight: 500; line-height: 1.3; color: var(--muted); }
 .credit a { color: var(--accent); font-weight: 600; text-decoration: none; }
