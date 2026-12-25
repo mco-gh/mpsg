@@ -19,7 +19,7 @@ test('a search finds notes, formulas, nuclides and cards', async ({ page }) => {
 
   await page.getByRole('radio', { name: 'Nuclides' }).check(); // browsing clears the search
   await expect(search).toHaveValue('');
-  expect(await page.getByRole('table').getByRole('row').count()).toBeGreaterThan(10);
+  await expect.poll(() => page.getByRole('table').getByRole('row').count()).toBeGreaterThan(10);
 });
 
 test('a topic\'s notes lead to its cards', async ({ page }) => {
